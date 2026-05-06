@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: stock-ai-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python stock_bot.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: GEMINI_KEY
+        sync: false
